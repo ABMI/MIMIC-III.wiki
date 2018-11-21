@@ -3,7 +3,7 @@
 # 적재 전 준비
 1. MIMIC DB 데이터 (v 1.4 기준으로 작성되었음)
 2. PostgreSQL v 9.6 ~
-3. [MIT-LCP mimic-omop 폴더](https://github.com/MIT-LCP/mimic-omop/blob/master/omop/build-omop/postgresql/README.md)
+3. [MIT-LCP mimic-omop 폴더](https://github.com/MIT-LCP/mimic-omop)
 * Windows 10에서 진행되었습니다
 # 적재 과정
 ### 1. MIMIC DB 폴더, MIT-LCP mimic-omop 폴더가 위치한 폴더에서 시작 
