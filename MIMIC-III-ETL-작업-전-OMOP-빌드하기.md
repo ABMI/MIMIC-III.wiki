@@ -32,7 +32,7 @@ reset을 하는 이유는 특정 커밋으로 고정하여 DDL 파일이 항상 
 
 ```
 psql -U postgres -d mimic -c "DROP SCHEMA IF EXISTS <스키마 이름> CASCADE;"
-psql -U postgres -d mimic -c "CREATE SCHEMA <스키마 이름>"
+psql -U postgres -d mimic -c "CREATE SCHEMA <스키마 이름>;"
 psql -U postgres -d mimic -c "SET search_path TO <스키마 이름>;" -f "omop/build-omop/postgresql/OMOP CDM postgresql ddl.txt"
 ```
 > 스키마를 지정한 경우 Windows10 pgAdmin4 에서는 스키마에 정렬된 것으로 나오지만 MAC에서는 <스키마명>.<테이블명>으로 구성되어 있으므로 public 스키마를 이용하여 작업하거나 ETL 후 public으로 스키마 이동이 가능함
@@ -50,8 +50,10 @@ psql -U postgres -d mimic -c "SET search_path TO <스키마 이름>;" -f "omop/b
 ```
 mklink <Athena Vocabulary 폴더 경로> extras/athena
 ```
-이후 실행할 쿼리문에서 경로가 심볼릭 링크로 지정되어 있기 때문에 설정해주었으나 sql 파일에서 csv의 위치를 수정하면 심볼릭 링크를 사용할 필요는 없습니다.
+이후 실행할 쿼리문에서 경로가 심볼릭 링크로 지정되어 있기 때문에 설정해주었으나 omop_vocab_load.sql에서 csv의 위치를 수정하면 심볼릭 링크를 사용할 필요는 없습니다.
 ```
 psql -U postgres -d mimic -c "SET search_path TO <스키마 이름>;" -f "omop/build-omop/postgresql/omop_vocab_load.sql"
 ```
-> 현재 해당 파일을 실행하면 Encoding 문제로 적재되지 않는 현상이 존재. Ubuntu로 작업했을 때 CONCEPT.csv, Windows로 작업했을 때 CONCEPT_SYNONYM.csv 파일이 정상 작동을 하지 않은 관계로 다시 작업할 필요가 있음
+> 위의 명령어를 실행했을 때 Encoding 문제로 적재되지 않는 이슈가 있으며 이는 iconv 혹은 PGadmin4에서 import로 해결할 수 있음.
+
+> PGadmin4에서 import 실행 시 Header Yes, Delimiter [tab] 으로 실행하면 적재됨.
