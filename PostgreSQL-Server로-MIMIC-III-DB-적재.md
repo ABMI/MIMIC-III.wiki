@@ -1,7 +1,7 @@
 
 
 # 적재 전 준비
-1. MIMIC DB 데이터 (v 1.4 기준으로 작성되었음)
+1. MIMIC DB 데이터 (v 1.3 기준으로 작성되었음)
 2. PostgreSQL v 9.6 ~
 3. [MIT-LCP mimic-omop 폴더](https://github.com/MIT-LCP/mimic-omop)
 * Windows 10에서 진행되었습니다
