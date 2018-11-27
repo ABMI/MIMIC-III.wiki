@@ -33,6 +33,5 @@ Rscript etl/ConceptTables/loadTables.R <스키마 이름>
 
 다음의 코드를 실행합니다.
 ```
-psql -U <유저 아이디> -d <DB 이름> -h <서버 아이피> -c "SET search_path TO <스키마 이름>;" -f "etl/etl.sql"
+psql -U <유저 아이디> -d <DB 이름> -h <서버 아이피> -c "SET search_path TO <스키마 이름>;" -c "\set OMOP_SCHEMA '<omop 스키마 이름>'" -f "etl/etl.sql"
 ```
-> 현재 etl.sql에 :OMOP_SCHEMA를 사용하여 매뉴얼 수정 필요..
