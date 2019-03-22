@@ -6,7 +6,7 @@
 3. [MIT-LCP mimic-omop 폴더](https://github.com/MIT-LCP/mimic-omop)
 * Windows 10에서 진행되었습니다
 # 적재 과정
-### 1. MIMIC DB 폴더, MIT-LCP mimic-omop 폴더가 위치한 폴더에서 시작 
+### 1. MIMIC DB 폴더, MIT-LCP mimic-omop 폴더가 있는 폴더에서 시작 
 
 PostgreSQL 서버에 적재하고자 한다면 다음과 같이 로그인
 
