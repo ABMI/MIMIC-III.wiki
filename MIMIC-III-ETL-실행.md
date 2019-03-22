@@ -4,7 +4,7 @@
 3. CMD에서 Rscript 실행 (R 환경 변수 설정 필요)
 ### 1. mimic_id 생성하기
 ```
-psql -U <유저 아이디> -d <DB 이름> -c "SET search_path TO <스키마 이름>;" -f "omop/build-omop/postgresql/postgres_create_mimic_id.sql"
+psql -U <유저 아이디> -d <DB 이름> -c "SET search_path TO <스키마 이름>;" -f "omop/build-mimic/build-mimic/postgres_create_mimic_id.sql"
 ```
 위 명령어로 mimic_id를 추가해줄 수 있습니다.
 생성하는데 걸리는 작업 시간을 알고 싶다면 다음 명령어를 사용하면 됩니다.
@@ -13,7 +13,7 @@ psql -U <유저 아이디> -d <DB 이름> -c "SET search_path TO <스키마 이�
 ```
 > 두 명령어의 차이는 timing의 유무이므로 어떤 것으로 실행하든 결과는 동일.
 ### 2. ETL 실행 전 매핑
-Rscript의 코드를 실행하여 매핑을 진행하므로 다음 'mimic-omop.cfg'파일이 생성해줍니다
+Rscript의 코드를 실행하여 매핑을 진행하므로 다음 'mimic-omop.cfg'파일을 생성해줍니다
 ```
 host = <서버 아이피>
 
